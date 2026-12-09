@@ -1,0 +1,200 @@
+table fato_vendas
+	lineageTag: 168f3fae-c86b-4e8b-bcfd-a4127fa96bbf
+
+	column pedido_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cff8424-7006-48a9-aaac-f51e454d348c
+		summarizeBy: sum
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 47cda009-5ebf-4269-9b15-d8473a7d7115
+		summarizeBy: sum
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e367cb05-c1df-4d6a-9137-a6f1c2fbf234
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c5f4287-c40b-443c-84b3-6bc175da5bcf
+		summarizeBy: none
+		sourceColumn: vendedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: 1a9d245b-de87-408b-b88d-9da279d10a50
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pedido
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 301daf45-c7a8-424c-a945-ee9d5304ec80
+		summarizeBy: none
+		sourceColumn: data_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano_mes_pedido
+		dataType: string
+		lineageTag: 95bd795b-c0e0-4643-bb1c-f2219594875f
+		summarizeBy: none
+		sourceColumn: ano_mes_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: 9277e042-2a4f-48be-938e-5b2039e965e0
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_pedido
+		dataType: string
+		lineageTag: c052826a-4f86-4115-a1a9-b1930219fe82
+		summarizeBy: none
+		sourceColumn: status_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: f74d5bc5-a263-45da-b90f-a2099109f380
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_praticado
+		dataType: double
+		lineageTag: e05590a8-f3e6-4b1b-814f-df35475d761d
+		summarizeBy: sum
+		sourceColumn: preco_praticado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column desconto_pct
+		dataType: double
+		lineageTag: f1d13d87-5db7-4ed9-a16d-85cc1e5fb20e
+		summarizeBy: sum
+		sourceColumn: desconto_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_bruto
+		dataType: double
+		lineageTag: 6eac2be3-6b20-41b4-b7d8-f321c75dd177
+		summarizeBy: sum
+		sourceColumn: valor_bruto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_liquido
+		dataType: double
+		lineageTag: 2f42b596-5b2d-46a1-ab27-99bcb631f1f8
+		summarizeBy: sum
+		sourceColumn: valor_liquido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column custo_total
+		dataType: double
+		lineageTag: a9ae6360-ac4b-4a04-a736-c1414ee570c9
+		summarizeBy: sum
+		sourceColumn: custo_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lucro_bruto
+		dataType: double
+		lineageTag: b1494768-190f-4ef8-917f-84e0b048e7df
+		summarizeBy: sum
+		sourceColumn: lucro_bruto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fl_cancelado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c0458eff-1d70-44ba-b3f0-9a06efaed0f6
+		summarizeBy: none
+		sourceColumn: fl_cancelado
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_devolucao
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b26bcf9e-8cbd-4bc5-ab87-e3032b37c765
+		summarizeBy: none
+		sourceColumn: fl_devolucao
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_venda_valida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1101c6eb-0598-4589-839e-a663e6e42bfe
+		summarizeBy: none
+		sourceColumn: fl_venda_valida
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7d0f7679-d572-4dc3-82ee-5b103b6f242a
+		summarizeBy: none
+		sourceColumn: _gold_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_vendas = m
+		mode: import
+		source =
+				let
+				    Fonte = DatabricksMultiCloud.Catalogs("dbc-b65d1e52-fb91.cloud.databricks.com", "/sql/1.0/warehouses/404f7e2c262bd021", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    projeto_crm_ecommerce_Database = Fonte{[Name="projeto_crm_ecommerce",Kind="Database"]}[Data],
+				    gold_Schema = projeto_crm_ecommerce_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fato_vendas_Table = gold_Schema{[Name="fato_vendas",Kind="Table"]}[Data]
+				in
+				    fato_vendas_Table
+
+	annotation PBI_ResultType = Table
+

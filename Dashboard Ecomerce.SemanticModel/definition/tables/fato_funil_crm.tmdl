@@ -1,0 +1,161 @@
+table fato_funil_crm
+	lineageTag: 805c2f65-8bf0-409b-9838-420cfe88b6bb
+
+	column oportunidade_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e734994d-1592-4dd7-8217-380bd2d6ceab
+		summarizeBy: sum
+		sourceColumn: oportunidade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 64e0a2cd-7a13-4e64-bbd9-2dcddcaa85a0
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 86e35ba6-74f1-48e9-bde8-14af1b8ab146
+		summarizeBy: none
+		sourceColumn: vendedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: 2b2dff06-f7c8-4100-949b-f4449690b0ad
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column etapa
+		dataType: string
+		lineageTag: a3a60e1f-74af-4bf5-a460-119b7693f658
+		summarizeBy: none
+		sourceColumn: etapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_abertura
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f8c46857-ca04-49b6-b458-898401e0717b
+		summarizeBy: none
+		sourceColumn: data_abertura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano_mes_abertura
+		dataType: string
+		lineageTag: 79d16c7d-4cac-4aca-a6ec-651429436334
+		summarizeBy: none
+		sourceColumn: ano_mes_abertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_fechamento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6653e0d7-bc8e-47ce-af45-e1f489bfbd8d
+		summarizeBy: none
+		sourceColumn: data_fechamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column probabilidade_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: ea06ef84-015d-4898-95cf-ebee19720eb4
+		summarizeBy: sum
+		sourceColumn: probabilidade_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_estimado
+		dataType: double
+		lineageTag: 458930a9-81e8-4ad4-9d93-6a21fc45f195
+		summarizeBy: sum
+		sourceColumn: valor_estimado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ciclo_dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 10c38801-0981-4845-815b-f942c98450fb
+		summarizeBy: sum
+		sourceColumn: ciclo_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column motivo_perda
+		dataType: string
+		lineageTag: 647b429b-06a4-40c8-85ae-4b8034a91564
+		summarizeBy: none
+		sourceColumn: motivo_perda
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_ganha
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ff896879-daef-4ed0-9f01-a7eed556ff90
+		summarizeBy: none
+		sourceColumn: fl_ganha
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_perdida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 591e45d2-a764-4ea9-b173-e6f7045cbb93
+		summarizeBy: none
+		sourceColumn: fl_perdida
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_em_aberto
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 69ef549d-5e71-4bb5-a8db-24400120e16f
+		summarizeBy: none
+		sourceColumn: fl_em_aberto
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 00055dcf-bc3e-4761-9d6b-bb1ded1d1647
+		summarizeBy: none
+		sourceColumn: _gold_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_funil_crm = m
+		mode: import
+		source =
+				let
+				    Fonte = DatabricksMultiCloud.Catalogs("dbc-b65d1e52-fb91.cloud.databricks.com", "/sql/1.0/warehouses/404f7e2c262bd021", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    projeto_crm_ecommerce_Database = Fonte{[Name="projeto_crm_ecommerce",Kind="Database"]}[Data],
+				    gold_Schema = projeto_crm_ecommerce_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fato_funil_crm_Table = gold_Schema{[Name="fato_funil_crm",Kind="Table"]}[Data]
+				in
+				    fato_funil_crm_Table
+
+	annotation PBI_ResultType = Exception
+

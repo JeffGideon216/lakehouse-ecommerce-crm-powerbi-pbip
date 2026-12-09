@@ -1,0 +1,19 @@
+# Power BI Project (.pbip)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db

@@ -1,0 +1,133 @@
+table dim_produtos
+	lineageTag: b56be358-5283-43f8-958b-649fe36560e1
+
+	column sku
+		dataType: string
+		lineageTag: e05cd1bd-9570-4b7d-b433-992713fcf793
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: e2a2a046-ebc6-4d5f-bc5e-fd56419d7e60
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 04234f97-d503-4ce4-89cc-41fa1e5eccf8
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column marca
+		dataType: string
+		lineageTag: 4944fd81-2600-4eae-a538-01ac9dbfe8c4
+		summarizeBy: none
+		sourceColumn: marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column nota_olfativa
+		dataType: string
+		lineageTag: e410e627-a803-4799-9f89-c0fe426a9a53
+		summarizeBy: none
+		sourceColumn: nota_olfativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidade
+		dataType: string
+		lineageTag: 082b3308-fc03-402c-b59f-4a2592c9eefc
+		summarizeBy: none
+		sourceColumn: unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_tabela
+		dataType: double
+		lineageTag: 907724b1-6d91-4591-a5c9-b9f0d23e5007
+		summarizeBy: sum
+		sourceColumn: preco_tabela
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column custo_unitario
+		dataType: double
+		lineageTag: a6c7a6e0-d1ca-4f74-a821-7a6dc7758854
+		summarizeBy: sum
+		sourceColumn: custo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margem_bruta_tabela
+		dataType: double
+		lineageTag: 379f2636-a317-471a-920f-00c4a6b4344a
+		summarizeBy: sum
+		sourceColumn: margem_bruta_tabela
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margem_pct_tabela
+		dataType: double
+		lineageTag: 98df6d04-6ce4-4655-8ff0-f44094f7b48c
+		summarizeBy: sum
+		sourceColumn: margem_pct_tabela
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_lancamento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a2b0189-7f35-4767-91e6-859394b2a68d
+		summarizeBy: none
+		sourceColumn: data_lancamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fl_ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7041e709-821a-4ba3-837e-1e05143af456
+		summarizeBy: none
+		sourceColumn: fl_ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 36d741bc-c535-4b4d-9ce7-d116dbb86223
+		summarizeBy: none
+		sourceColumn: _gold_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_produtos = m
+		mode: import
+		source =
+				let
+				    Fonte = DatabricksMultiCloud.Catalogs("dbc-b65d1e52-fb91.cloud.databricks.com", "/sql/1.0/warehouses/404f7e2c262bd021", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    projeto_crm_ecommerce_Database = Fonte{[Name="projeto_crm_ecommerce",Kind="Database"]}[Data],
+				    gold_Schema = projeto_crm_ecommerce_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_produtos_Table = gold_Schema{[Name="dim_produtos",Kind="Table"]}[Data]
+				in
+				    dim_produtos_Table
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,107 @@
+table dim_calendario
+	lineageTag: 890759cf-3f94-4e4d-b70f-3c8dbdd53be9
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 44ebda12-7aa9-4192-a212-b2f11add7f7f
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 5501990f-1650-446b-bdf0-c0a762e0005f
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: bc6c9cac-ad94-424f-a716-68256fd25b42
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		dataType: string
+		lineageTag: 859fe2eb-ed29-4fd6-8513-213514f82bf6
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_mes
+		dataType: string
+		lineageTag: cde6123a-7919-4f4a-baae-2f80b3a7bd32
+		summarizeBy: none
+		sourceColumn: nome_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: b0599ce1-5d1d-4b6a-a7fb-371783653325
+		summarizeBy: sum
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bc5d83b-9e39-44c2-acf4-8d35185c9acd
+		summarizeBy: sum
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_dia_semana
+		dataType: string
+		lineageTag: b2510a30-9d32-416a-95ed-6871c3666536
+		summarizeBy: none
+		sourceColumn: nome_dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_fim_de_semana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5778597b-6033-47df-85e6-0db3afd5e054
+		summarizeBy: none
+		sourceColumn: fl_fim_de_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d9881a7c-75fe-4dc3-ac63-f90c9ecb7401
+		summarizeBy: none
+		sourceColumn: _gold_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_calendario = m
+		mode: import
+		source =
+				let
+				    Fonte = DatabricksMultiCloud.Catalogs("dbc-b65d1e52-fb91.cloud.databricks.com", "/sql/1.0/warehouses/404f7e2c262bd021", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    projeto_crm_ecommerce_Database = Fonte{[Name="projeto_crm_ecommerce",Kind="Database"]}[Data],
+				    gold_Schema = projeto_crm_ecommerce_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_calendario_Table = gold_Schema{[Name="dim_calendario",Kind="Table"]}[Data]
+				in
+				    dim_calendario_Table
+
+	annotation PBI_ResultType = Exception
+

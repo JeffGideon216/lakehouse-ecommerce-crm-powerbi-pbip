@@ -1,0 +1,18 @@
+[project]
+name = "power-bi-databricks-ecommerce"
+version = "0.1.0"
+description = "Dashboard E-commerce e CRM em Power BI (PBIP/TMDL) conectado à camada Gold do Databricks."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

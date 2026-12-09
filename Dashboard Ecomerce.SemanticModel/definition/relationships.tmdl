@@ -1,0 +1,46 @@
+relationship AutoDetected_bd6d55c7-a00f-4a09-b688-d4635aba16cb
+	fromColumn: fato_funil_crm.cliente_id
+	toColumn: dim_clientes.cliente_id
+
+relationship AutoDetected_3520b812-11fd-48b1-a5a3-7ed460a73684
+	fromColumn: fato_pagamentos.cliente_id
+	toColumn: dim_clientes.cliente_id
+
+relationship AutoDetected_fe461bfa-24af-4ae7-a2e5-002fc6879481
+	fromColumn: fato_vendas.cliente_id
+	toColumn: dim_clientes.cliente_id
+
+relationship AutoDetected_f12e9824-c94d-490d-9bf8-ce98aec333f1
+	fromColumn: fato_vendas.sku
+	toColumn: dim_produtos.sku
+
+relationship AutoDetected_bac2534d-2eef-4d85-b3a6-742ab26aa5cb
+	fromColumn: fato_funil_crm.vendedor_id
+	toColumn: dim_vendedores.vendedor_id
+
+relationship AutoDetected_674fd018-bf87-4d15-8cdc-0811ef130234
+	fromColumn: fato_vendas.vendedor_id
+	toColumn: dim_vendedores.vendedor_id
+
+relationship 5a44e313-bd1b-886c-b44f-abaa2bd82124
+	fromColumn: fato_vendas.data_pedido
+	toColumn: dim_calendario.data
+
+relationship 20d67930-5fe3-c697-d157-154fd8c4257c
+	fromColumn: fato_funil_crm.data_abertura
+	toColumn: dim_calendario.data
+
+relationship acbc216d-8f29-3708-f037-165d66e56234
+	isActive: false
+	fromColumn: fato_funil_crm.data_fechamento
+	toColumn: dim_calendario.data
+
+relationship 7a387e04-3076-4c41-e445-ddc73e2e1eb3
+	fromColumn: fato_pagamentos.data_vencimento
+	toColumn: dim_calendario.data
+
+relationship 7210ac53-a9b4-173d-087e-dbbf39a319f7
+	isActive: false
+	fromColumn: fato_pagamentos.data_pagamento
+	toColumn: dim_calendario.data
+

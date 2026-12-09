@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 44.827586206896555,
+        "y": 250.57471264367817
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 570.932279504105,
+            "y": 0
+          },
+          "nodeIndex": "dim_calendario",
+          "nodeLineageTag": "890759cf-3f94-4e4d-b70f-3c8dbdd53be9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 259.77644613565758,
+            "y": 0
+          },
+          "nodeIndex": "dim_clientes",
+          "nodeLineageTag": "563a67d1-6482-41a0-be29-ab4982b78966",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 865,
+            "y": 0
+          },
+          "nodeIndex": "dim_produtos",
+          "nodeLineageTag": "b56be358-5283-43f8-958b-649fe36560e1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "dim_vendedores",
+          "nodeLineageTag": "cc4760cc-b1a5-43f3-8da9-45295c8537ed",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 202.5,
+            "y": 424.75
+          },
+          "nodeIndex": "fato_funil_crm",
+          "nodeLineageTag": "805c2f65-8bf0-409b-9838-420cfe88b6bb",
+          "size": {
+            "height": 300,
+            "width": 224
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 858.182279504105,
+            "y": 441.41191471247373
+          },
+          "nodeIndex": "fato_pagamentos",
+          "nodeLineageTag": "a91df623-0f16-4471-b070-f06bf946cbf0",
+          "size": {
+            "height": 300,
+            "width": 249.71428571428578
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 528.63354549251346,
+            "y": 423.13354915541822
+          },
+          "nodeIndex": "fato_vendas",
+          "nodeLineageTag": "168f3fae-c86b-4e8b-bcfd-a4127fa96bbf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 87,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

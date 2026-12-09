@@ -1,0 +1,119 @@
+table dim_clientes
+	lineageTag: 563a67d1-6482-41a0-be29-ab4982b78966
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a6fb4bb-079e-420c-939b-e6423f4e9aa3
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj
+		dataType: string
+		lineageTag: a895046c-0a85-4b2c-813b-aa7a87bccdd5
+		summarizeBy: none
+		sourceColumn: cnpj
+
+		annotation SummarizationSetBy = Automatic
+
+	column razao_social
+		dataType: string
+		lineageTag: 8f1cfd4e-7275-497f-874d-1e3ae7b9be77
+		summarizeBy: none
+		sourceColumn: razao_social
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: 69c94f2b-dc5d-435a-b8d2-012cb7c44176
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: b737dfb5-4ff6-4a34-aad6-06e4857f31b9
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: b4291f85-302b-4468-bf50-49019530797c
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: c1f828d4-24a2-4de3-8966-4c6069347b0a
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column bairro
+		dataType: string
+		lineageTag: 69ed1d0e-6481-42b9-8424-8653eebff269
+		summarizeBy: none
+		sourceColumn: bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_cadastro
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c001f9c4-6f05-4c4a-9748-2d500551c556
+		summarizeBy: none
+		sourceColumn: data_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano_cadastro
+		dataType: int64
+		formatString: 0
+		lineageTag: 2613d04a-8c7f-4c07-8dbc-88413bc23cf4
+		summarizeBy: sum
+		sourceColumn: ano_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 91673801-c201-45e7-80c8-a6978c5822cb
+		summarizeBy: none
+		sourceColumn: fl_ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 098395eb-2553-44b2-bea1-3caab8241474
+		summarizeBy: none
+		sourceColumn: _gold_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_clientes = m
+		mode: import
+		source =
+				let
+				    Fonte = DatabricksMultiCloud.Catalogs("dbc-b65d1e52-fb91.cloud.databricks.com", "/sql/1.0/warehouses/404f7e2c262bd021", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    projeto_crm_ecommerce_Database = Fonte{[Name="projeto_crm_ecommerce",Kind="Database"]}[Data],
+				    gold_Schema = projeto_crm_ecommerce_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_clientes_Table = gold_Schema{[Name="dim_clientes",Kind="Table"]}[Data]
+				in
+				    dim_clientes_Table
+
+	annotation PBI_ResultType = Exception
+

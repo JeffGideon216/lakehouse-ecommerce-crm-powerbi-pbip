@@ -1,0 +1,173 @@
+table fato_pagamentos
+	lineageTag: a91df623-0f16-4471-b070-f06bf946cbf0
+
+	column pagamento_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f4b925a-58e9-4bf5-803f-d570e10730d2
+		summarizeBy: sum
+		sourceColumn: pagamento_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedido_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a63b463-42e9-4667-ab50-dbb77bea8cb3
+		summarizeBy: sum
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e9676e0-8917-486d-bef9-91f6bc9a7dbd
+		summarizeBy: none
+		sourceColumn: cliente_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_vencimento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4bdf67d5-e23e-4669-b798-986b7986667b
+		summarizeBy: none
+		sourceColumn: data_vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano_mes_vencimento
+		dataType: string
+		lineageTag: f74a4335-5910-40e0-977c-1d73ad7635c7
+		summarizeBy: none
+		sourceColumn: ano_mes_vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pagamento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d2687ee4-f01f-4f3f-b78d-dc35005b926c
+		summarizeBy: none
+		sourceColumn: data_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column forma_pagamento
+		dataType: string
+		lineageTag: ad3fbed9-a362-459c-83b0-9c0b423a87a8
+		summarizeBy: none
+		sourceColumn: forma_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_pagamento
+		dataType: string
+		lineageTag: 333f30a6-407f-4a76-bc42-059576f7c738
+		summarizeBy: none
+		sourceColumn: status_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcelas
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a4cd3de-682b-4eb6-a787-24796b2ccba3
+		summarizeBy: sum
+		sourceColumn: parcelas
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_titulo
+		dataType: double
+		lineageTag: 68896c1d-5884-473f-96b4-441496f8dbe4
+		summarizeBy: sum
+		sourceColumn: valor_titulo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taxa_pct
+		dataType: double
+		lineageTag: aacafe58-b5b0-4b01-89fd-0c428833992e
+		summarizeBy: sum
+		sourceColumn: taxa_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_recebido_liquido
+		dataType: double
+		lineageTag: 4b122495-7f7d-4e08-9716-14895e7e95e5
+		summarizeBy: sum
+		sourceColumn: valor_recebido_liquido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dias_atraso
+		dataType: int64
+		formatString: 0
+		lineageTag: 05f4d83c-e2be-409a-be7f-5ced248a17b6
+		summarizeBy: sum
+		sourceColumn: dias_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_pago
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 13f60568-caa4-4ee3-b15d-09e7f5a45fc8
+		summarizeBy: none
+		sourceColumn: fl_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_atrasado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 68215f63-7650-4baf-8d88-beba9d3e86e6
+		summarizeBy: none
+		sourceColumn: fl_atrasado
+
+		annotation SummarizationSetBy = Automatic
+
+	column fl_inadimplente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bc0f9ea1-08a9-46d9-979a-e9a6ee3949be
+		summarizeBy: none
+		sourceColumn: fl_inadimplente
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 32b5b258-b5b4-410a-9bbf-f7397883c3e5
+		summarizeBy: none
+		sourceColumn: _gold_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_pagamentos = m
+		mode: import
+		source =
+				let
+				    Fonte = DatabricksMultiCloud.Catalogs("dbc-b65d1e52-fb91.cloud.databricks.com", "/sql/1.0/warehouses/404f7e2c262bd021", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    projeto_crm_ecommerce_Database = Fonte{[Name="projeto_crm_ecommerce",Kind="Database"]}[Data],
+				    gold_Schema = projeto_crm_ecommerce_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fato_pagamentos_Table = gold_Schema{[Name="fato_pagamentos",Kind="Table"]}[Data]
+				in
+				    fato_pagamentos_Table
+
+	annotation PBI_ResultType = Table
+

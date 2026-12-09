@@ -1,0 +1,99 @@
+table dim_vendedores
+	lineageTag: cc4760cc-b1a5-43f3-8da9-45295c8537ed
+
+	column vendedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9710886b-3c9e-4ac5-98d3-564ee1de973f
+		summarizeBy: none
+		sourceColumn: vendedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 01fe05c4-d8c8-4fc5-8a4a-a04fede93935
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: fd6a138a-1311-4e86-b307-92273bc9bcb1
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 17e78283-8817-4c12-9b2d-845e30ac5610
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_admissao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6cfb8b1e-eba1-41a7-9ae7-bb9f5f78fa78
+		summarizeBy: none
+		sourceColumn: data_admissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_desligamento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fca50043-99fe-4465-ba01-af3ffb9a48aa
+		summarizeBy: none
+		sourceColumn: data_desligamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column meta_mensal
+		dataType: double
+		lineageTag: dc697746-d5da-49cd-82d4-a33258dc9f7e
+		summarizeBy: sum
+		sourceColumn: meta_mensal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fl_ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c4e79afe-c18d-480a-880e-6732cf3516fc
+		summarizeBy: none
+		sourceColumn: fl_ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column _gold_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2e7e00cd-dbe6-45fb-9839-5b51f300a891
+		summarizeBy: none
+		sourceColumn: _gold_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vendedores = m
+		mode: import
+		source =
+				let
+				    Fonte = DatabricksMultiCloud.Catalogs("dbc-b65d1e52-fb91.cloud.databricks.com", "/sql/1.0/warehouses/404f7e2c262bd021", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    projeto_crm_ecommerce_Database = Fonte{[Name="projeto_crm_ecommerce",Kind="Database"]}[Data],
+				    gold_Schema = projeto_crm_ecommerce_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_vendedores_Table = gold_Schema{[Name="dim_vendedores",Kind="Table"]}[Data]
+				in
+				    dim_vendedores_Table
+
+	annotation PBI_ResultType = Exception
+
