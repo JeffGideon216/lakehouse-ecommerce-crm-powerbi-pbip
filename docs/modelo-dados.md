@@ -8,7 +8,7 @@ O modelo semântico (`Dashboard Ecomerce.SemanticModel`) consome a camada **Gold
 
 | Tabela | Chave / Papel | Principais Colunas |
 | :--- | :--- | :--- |
-| `dim_calendario` | `data` (`dataCategory: Time`, `isKey`) | `data`, `ano`, `mes`, `ano_mes`, `nome_mes`, `trimestre`, `dia_semana`, `nome_dia_semana`, `fl_fim_de_semana`, `_gold_timestamp` |
+| `dim_calendario` | `data` (`dataCategory: Time`, `isKey`) | `data`, `ano`, `mes`, `ano_mes`, `nome_mes`, `mes_abrev`, `trimestre`, `dia_semana`, `nome_dia_semana`, `fl_fim_de_semana`, `_gold_timestamp` |
 | `dim_clientes` | `cliente_id` | `cliente_id`, `cnpj`, `razao_social`, `segmento`, `cidade`, `uf`, `regiao`, `bairro`, `data_cadastro`, `ano_cadastro`, `fl_ativo`, `_gold_timestamp` |
 | `dim_produtos` | `sku` | `sku`, `descricao`, `categoria`, `marca`, `nota_olfativa`, `unidade`, `preco_tabela`, `custo_unitario`, `margem_bruta_tabela`, `margem_pct_tabela`, `data_lancamento`, `fl_ativo`, `_gold_timestamp` |
 | `dim_vendedores` | `vendedor_id` | `vendedor_id`, `nome`, `regiao`, `uf`, `data_admissao`, `data_desligamento`, `meta_mensal`, `fl_ativo`, `_gold_timestamp` |

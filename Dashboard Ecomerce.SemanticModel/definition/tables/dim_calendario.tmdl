@@ -92,6 +92,29 @@ table dim_calendario
 
 		annotation SummarizationSetBy = Automatic
 
+	column mes_abrev =
+			SWITCH(
+				dim_calendario[mes],
+				1, "Jan",
+				2, "Fev",
+				3, "Mar",
+				4, "Abr",
+				5, "Mai",
+				6, "Jun",
+				7, "Jul",
+				8, "Ago",
+				9, "Set",
+				10, "Out",
+				11, "Nov",
+				12, "Dez"
+			)
+		dataType: string
+		lineageTag: 4e8d2a1c-7b6f-4c9a-8e3d-2a1b4c5d6e7f
+		summarizeBy: none
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_calendario = m
 		mode: import
 		source =
